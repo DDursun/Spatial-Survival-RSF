@@ -1,0 +1,12 @@
+# Licensed data must never enter this repository.
+DIRECT_ERR_*/
+*.geojson
+!example_data/*.geojson
+fracinfo.csv
+production.csv
+!example_data/production.csv
+
+# Notebook and Python noise
+.ipynb_checkpoints/
+__pycache__/
+*.pyc
