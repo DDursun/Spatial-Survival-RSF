@@ -2,6 +2,8 @@
 
 This repository contains code examples and figures from "Where Will They Drill? Random Survival Forests for Spatially Dependent Event Prediction" paper.
 
+![Proposed workflow for spatiotemporal drilling activity prediction](example_data/workflow1_numbered.png)
+
 The analysis was developed against a commercial well and production database that
 cannot be redistributed, so this repository ships a generator for a synthetic
 dataset with the same structure. The notebook runs on that dataset unchanged.
