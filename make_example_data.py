@@ -333,12 +333,15 @@ def build_production(wells, rng):
     gas = gas_base * rng.lognormal(0.0, YIELD_SIGMA, size=len(w))
     oil_boe, gas_boe = oil, gas / 6.0
     whl_pct = 100.0 * oil_boe / np.maximum(oil_boe + gas_boe, 1e-9)
+    first_prod = w.completion_date + pd.to_timedelta(
+        rng.integers(0, 30, size=len(w)), unit="D")
 
     return pd.DataFrame({
         "Unformatted_API_UWI_14": w.api14.to_numpy(),
         "First3MonthOil_BBLPer1000FT": np.round(oil, 1),
         "First3MonthGas_MCFPer1000FT": np.round(gas, 1),
         "WHLiquids_PCT": np.round(whl_pct, 1),
+        "FirstProdDate": first_prod.dt.strftime("%Y-%m-%d").to_numpy(),
         "SpudToRigRelease_DAYS": w.spud_to_rig_release_days.to_numpy(),
         "SpudToCompletion_DAYS": w.spud_to_completion_days.to_numpy(),
         "MD_FT": np.round(w.true_vertical_depth.to_numpy()
